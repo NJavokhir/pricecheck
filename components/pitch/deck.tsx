@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Camera, CreditCard, Database, GitCompareArrows, Mail, Phone as PhoneIcon, QrCode, ScanSearch, Send, Tag } from "lucide-react";
+import { Camera, Check, CreditCard, Database, GitCompareArrows, Mail, Minus, Phone as PhoneIcon, QrCode, ScanSearch, Send, Tag, X } from "lucide-react";
 import { LogoMark } from "@/components/header";
 import { CONTACT } from "@/lib/contact";
 import { PLANS } from "@/lib/plans";
@@ -10,7 +10,7 @@ import { COPY, RESEARCH, TOURISTS_2025, type PitchLang } from "@/content/pitch";
 /* eslint-disable @next/next/no-img-element */
 
 type Props = { photos: string[]; videos: string[]; qr: string; site: string };
-const COUNT = 9;
+const COUNT = 11;
 const DARK = new Set([1, 7]);
 const isVideo = (src: string) => /\.(mp4|webm|mov|m4v)$/i.test(src);
 
@@ -211,7 +211,55 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 6. Market research */}
+      {/* 6. Market and competitors */}
+      <section className="pz-slide pz-market">
+        <div className="pz-stage pz-solution">
+          <h2 className="pz-h2">{t.market.title}</h2>
+          <div>
+            <div className="pz-size">
+              <div>
+                <strong>{TOURISTS_2025[lang]}</strong>
+                <p>{t.market.tam}</p>
+                <small>{t.problem.src}</small>
+              </div>
+              <div>
+                <strong>{t.market.somValue}</strong>
+                <p>{t.market.som}</p>
+                <small>{t.market.somNote}</small>
+              </div>
+              <ul>
+                {t.market.segments.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+            <table className="pz-compare">
+              <thead>
+                <tr>
+                  <th />
+                  {t.market.cols.map((c) => (
+                    <th key={c}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {t.market.rows.map(([name, ...cells], r) => (
+                  <tr key={name} data-us={r === t.market.rows.length - 1 || undefined}>
+                    <th>{name}</th>
+                    {cells.map((c, i) => (
+                      <td key={i} data-v={c}>
+                        {c === "y" ? <Check aria-label="+" /> : c === "n" ? <X aria-label="-" /> : <Minus aria-label="~" />}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Market research */}
       <section className="pz-slide pz-research">
         <div className={`pz-stage ${videos.length ? "pz-split" : "pz-wide"}`}>
           <div className="pz-text">
@@ -260,7 +308,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 7. Business model */}
+      {/* 8. Business model */}
       <section className="pz-slide">
         <div className="pz-stage pz-split pz-biz">
           <div className="pz-text">
@@ -296,7 +344,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 8. Team */}
+      {/* 9. Team */}
       <section className="pz-slide pz-team">
         <div className="pz-stage pz-solution">
           <h2 className="pz-h2">{t.team.title}</h2>
@@ -321,7 +369,40 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 9. Closing */}
+      {/* 10. Status, plans and ask */}
+      <section className="pz-slide pz-road">
+        <div className="pz-stage pz-solution">
+          <h2 className="pz-h2">{t.road.title}</h2>
+          <div>
+            <div className="pz-phases">
+              {t.road.phases.map(([when, ...items], i) => (
+                <article key={when} data-now={i === 0 || undefined}>
+                  <p>{when}</p>
+                  <ul>
+                    {items.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <div className="pz-ask-box">
+              <div>
+                <p>{t.road.askLabel}</p>
+                <strong>$10 000</strong>
+                <small>{t.road.askNote}</small>
+              </div>
+              <ul>
+                {t.road.uses.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Closing */}
       <section className="pz-slide pz-close">
         <div className="pz-stage pz-split">
           <div className="pz-text">
