@@ -211,6 +211,15 @@
 .pz-videos[data-n="4"] .pz-vid:nth-child(2) { --x: 52%; --y: 12%; }
 .pz-videos[data-n="4"] .pz-vid:nth-child(3) { --x: 14%; --y: 51%; --s: 250; }
 .pz-videos[data-n="4"] .pz-vid:nth-child(4) { --x: 58%; --y: 52%; --s: 240; }
+/* Eight: two rows of three plus two small accents in the middle. */
+.pz-videos[data-n="8"] .pz-vid:nth-child(1) { --x: 0%; --y: 7%; --s: 222; --r: -5deg; }
+.pz-videos[data-n="8"] .pz-vid:nth-child(2) { --x: 34%; --y: 4%; --s: 206; --r: 4deg; z-index: 2; }
+.pz-videos[data-n="8"] .pz-vid:nth-child(3) { --x: 66%; --y: 9%; --s: 228; --r: -3deg; }
+.pz-videos[data-n="8"] .pz-vid:nth-child(4) { --x: 4%; --y: 53%; --s: 212; --r: 5deg; z-index: 2; }
+.pz-videos[data-n="8"] .pz-vid:nth-child(5) { --x: 35%; --y: 49%; --s: 232; --r: -4deg; z-index: 3; }
+.pz-videos[data-n="8"] .pz-vid:nth-child(6) { --x: 69%; --y: 54%; --s: 206; --r: 6deg; z-index: 2; }
+.pz-videos[data-n="8"] .pz-vid:nth-child(7) { --x: 21%; --y: 34%; --s: 140; --r: 9deg; z-index: 4; }
+.pz-videos[data-n="8"] .pz-vid:nth-child(8) { --x: 55%; --y: 31%; --s: 196; --r: -7deg; z-index: 4; }
 
 /* ---------- 6. Business ---------- */
 .pz-biz { grid-template-columns: 1fr auto; gap: calc(100 * var(--u)); }

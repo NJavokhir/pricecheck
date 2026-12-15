@@ -263,8 +263,8 @@ export function Deck({ photos, videos, qr, site }: Props) {
             </div>
           </div>
           {videos.length > 0 && (
-            <div className="pz-videos" data-n={Math.min(videos.length, 7)}>
-              {videos.slice(0, 7).map((src) => (
+            <div className="pz-videos" data-n={Math.min(videos.length, 8)}>
+              {videos.slice(0, 8).map((src) => (
                 <div key={src} className="pz-vid" data-photo={!isVideo(src) || undefined}>
                   {isVideo(src) ? (
                     <video src={src} autoPlay muted loop playsInline disablePictureInPicture disableRemotePlayback preload="auto" tabIndex={-1} aria-hidden />
