@@ -321,7 +321,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
           <div className="pz-cards">
             {t.team.people.map((p) => (
               <article key={p.name}>
-                <img src={`/pitch/team/${p.photo}.webp?v=4`} alt={p.name} />
+                <img src={`/pitch/team/${p.photo}.webp?v=5`} alt={p.name} />
                 <div>
                   <h3>{p.name}</h3>
                   <p className="pz-role">{p.role}</p>

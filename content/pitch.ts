@@ -76,7 +76,7 @@ export const COPY = {
         {
           name: "Javokhir Nematov",
           photo: "javokhir",
-          role: "Software Engineer, 5+ yil",
+          role: "Software Engineer · 5+ yil",
           facts: [
             ["Alltrip, Safartime", "Project Manager"],
             ["Globe and Citizen", "Kanada"],
@@ -86,17 +86,16 @@ export const COPY = {
         {
           name: "Hasan Rashidov",
           photo: "hasan",
-          role: "Web Developer, Sales",
+          role: "Web Developer",
           facts: [
-            ["Carlink.pro", "Web Developer, Sales"],
-            ["Deepen.uz", "Sales Operator"],
-            ["TATU, davlat granti", "IELTS 7.5"],
+            ["Carlink.pro", "Web Developer"],
+            ["TATU, Davlat granti", "IELTS 7.5"],
           ],
         },
         {
           name: "Husan Rashidov",
           photo: "husan",
-          role: "Marketing Specialist",
+          role: "Sales",
           facts: [
             ["Deepen.uz", "Marketing"],
             ["TATU", "Davlat granti"],
@@ -192,7 +191,7 @@ export const COPY = {
         {
           name: "Javokhir Nematov",
           photo: "javokhir",
-          role: "Software Engineer, 5+ years",
+          role: "Software Engineer · 5+ years",
           facts: [
             ["Alltrip, Safartime", "Project Manager"],
             ["Globe and Citizen", "Canada"],
@@ -202,17 +201,16 @@ export const COPY = {
         {
           name: "Hasan Rashidov",
           photo: "hasan",
-          role: "Web Developer, Sales",
+          role: "Web Developer",
           facts: [
-            ["Carlink.pro", "Web Developer, Sales"],
-            ["Deepen.uz", "Sales Operator"],
-            ["TUIT, state grant", "IELTS 7.5"],
+            ["Carlink.pro", "Web Developer"],
+            ["TUIT, State grant", "IELTS 7.5"],
           ],
         },
         {
           name: "Husan Rashidov",
           photo: "husan",
-          role: "Marketing Specialist",
+          role: "Sales",
           facts: [
             ["Deepen.uz", "Marketing"],
             ["TUIT", "State grant"],
