@@ -217,22 +217,17 @@ export function Deck({ photos, videos, qr, site }: Props) {
           <h2 className="pz-h2">{t.market.title}</h2>
           <div>
             <div className="pz-size">
-              <div>
-                <strong>{TOURISTS_2025[lang]}</strong>
-                <p>{t.market.tam}</p>
-                <small>{t.problem.src}</small>
-              </div>
-              <div>
-                <strong>{t.market.somValue}</strong>
-                <p>{t.market.som}</p>
-                <small>{t.market.somNote}</small>
-              </div>
-              <ul>
-                {t.market.segments.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
+              {t.market.tiers.map(([k, money, people, desc]) => (
+                <div key={k}>
+                  <p>
+                    <b>{k}</b> {people}
+                  </p>
+                  <strong>{money}</strong>
+                  <span>{desc}</span>
+                </div>
+              ))}
             </div>
+            <p className="pz-note">{t.market.note}</p>
             <table className="pz-compare">
               <thead>
                 <tr>

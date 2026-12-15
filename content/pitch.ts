@@ -46,11 +46,12 @@ export const COPY = {
     },
     market: {
       title: "Bozor va raqobatchilar.",
-      tam: "turist 2025-yilda keldi",
-      somValue: "≈ $580K",
-      som: "yillik daromad, turistlarning 1% i bilan",
-      somNote: "Faraz: 1% × 7 kunlik paket ($4.99)",
-      segments: ["Uzoq xorijdan kelgan turistlar", "Mustaqil sayohatchilar", "Turoperator guruhlari"],
+      tiers: [
+        ["TAM", "≈ $58M", "11,7 mln turist", "2025-yilda kelgan barcha xorijiy turistlar"],
+        ["SAM", "≈ $11M", "2,2 mln turist", "Uzoq xorijdan: Xitoy, Turkiya, Hindiston, Koreya, Yevropa"],
+        ["SOM", "≈ $220K", "44 ming turist", "SAM ning 2% i, yiliga"],
+      ],
+      note: "Hisob: turistlar soni × $4.99 (7 kunlik paket). Manba: Statistika qo'mitasi, 2025. SOM ulushi faraz.",
       cols: ["Mahsulotni taniydi", "Bozordagi real narx", "Xolis", "Darhol"],
       rows: [
         ["Google Lens, ChatGPT", "y", "n", "y", "y"],
@@ -156,11 +157,12 @@ export const COPY = {
     },
     market: {
       title: "Market and competitors.",
-      tam: "tourists visited in 2025",
-      somValue: "≈ $580K",
-      som: "yearly revenue from 1% of tourists",
-      somNote: "Assumption: 1% × 7-day pass ($4.99)",
-      segments: ["Long-haul international tourists", "Independent travellers", "Tour operator groups"],
+      tiers: [
+        ["TAM", "≈ $58M", "11.7M tourists", "All foreign visitors in 2025"],
+        ["SAM", "≈ $11M", "2.2M tourists", "Long-haul: China, Turkey, India, Korea, Europe"],
+        ["SOM", "≈ $220K", "44K tourists", "2% of SAM per year"],
+      ],
+      note: "Tourists × $4.99 (7-day pass). Source: Statistics Agency, 2025. SOM share is an assumption.",
       cols: ["Recognises the item", "Real bazaar price", "Unbiased", "Instant"],
       rows: [
         ["Google Lens, ChatGPT", "y", "n", "y", "y"],
