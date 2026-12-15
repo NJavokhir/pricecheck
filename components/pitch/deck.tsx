@@ -5,7 +5,7 @@ import { Camera, Check, CreditCard, Mail, Minus, Phone as PhoneIcon, QrCode, Sen
 import { LogoMark } from "@/components/header";
 import { CONTACT } from "@/lib/contact";
 import { PLANS } from "@/lib/plans";
-import { COPY, RESEARCH, TOURISTS_2025, type PitchLang } from "@/content/pitch";
+import { COPY, RESEARCH, TOURISTS, type PitchLang } from "@/content/pitch";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -123,7 +123,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
               ))}
             </ul>
             <div className="pz-fact">
-              <strong>{TOURISTS_2025[lang]}</strong>
+              <strong>{TOURISTS[lang]}</strong>
               <span>
                 {t.problem.stat}
                 <small>{t.problem.src}</small>

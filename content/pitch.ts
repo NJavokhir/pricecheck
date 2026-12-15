@@ -10,8 +10,8 @@ export const RESEARCH: { interviewed: number; want: number | null; wouldPay: num
   bought: null,
 };
 
-/** Official figure, stat.uz (preliminary data for 2025). */
-export const TOURISTS_2025 = { uz: "11,7 mln", en: "11.7M" };
+/** Official: National Statistics Committee, January–November 2026 (12,788,336 foreign visitors). */
+export const TOURISTS = { uz: "12,8 mln", en: "12.8M" };
 
 export type PitchLang = "uz" | "en";
 
@@ -22,8 +22,8 @@ export const COPY = {
       title: "Bu qancha turadi?",
       points: ["Narxi yozilmagan", "Solishtirib bo'lmaydi", "Ishonch yo'q"],
       tag: "narxi",
-      stat: "xorijiy turist 2025-yilda O'zbekistonga keldi",
-      src: "Manba: stat.uz, dastlabki ma'lumot",
+      stat: "xorijiy turist 2026-yilning 11 oyida O'zbekistonga keldi",
+      src: "Manba: Milliy statistika qo'mitasi, yanvar–noyabr",
     },
     solution: { title: "Bitta rasm yetarli.", steps: ["Rasmga oling", "AI solishtiradi", "Adolatli narxni biling"] },
     data: {
@@ -38,11 +38,11 @@ export const COPY = {
     market: {
       title: "Bozor va raqobatchilar.",
       tiers: [
-        ["TAM", "≈ $58M", "11,7 mln turist", "2025-yilda kelgan barcha xorijiy turistlar"],
-        ["SAM", "≈ $11M", "2,2 mln turist", "Uzoq xorijdan: Xitoy, Turkiya, Hindiston, Koreya, Yevropa"],
-        ["SOM", "≈ $220K", "44 ming turist", "SAM ning 2% i, yiliga"],
+        ["TAM", "≈ $64M", "12,8 mln turist", "2026-yil yanvar–noyabrda kelgan barcha xorijiy turistlar"],
+        ["SAM", "≈ $17M", "3,5 mln turist", "Qirg'iziston, Qozog'iston, Tojikistondan tashqari: Rossiya, Xitoy, Turkiya, Yevropa"],
+        ["SOM", "≈ $350K", "70 ming turist", "SAM ning 2% i, yiliga"],
       ],
-      note: "Hisob: turistlar soni × $4.99 (7 kunlik paket). Manba: Statistika qo'mitasi, 2025. SOM ulushi faraz.",
+      note: "Hisob: turistlar soni × $4.99 (7 kunlik paket). Manba: Milliy statistika qo'mitasi, 2026 yanvar–noyabr. SOM ulushi faraz.",
       cols: ["Mahsulotni taniydi", "Bozordagi real narx", "Xolis", "Darhol"],
       rows: [
         ["Google Lens, ChatGPT", "y", "n", "y", "y"],
@@ -137,8 +137,8 @@ export const COPY = {
       title: "How much is this?",
       points: ["No price tag", "Nothing to compare with", "No trust"],
       tag: "price",
-      stat: "foreign tourists visited Uzbekistan in 2025",
-      src: "Source: stat.uz, preliminary data",
+      stat: "foreign tourists visited Uzbekistan in Jan–Nov 2026",
+      src: "Source: National Statistics Committee",
     },
     solution: { title: "One photo is enough.", steps: ["Take a photo", "AI compares", "Know the fair price"] },
     data: {
@@ -153,11 +153,11 @@ export const COPY = {
     market: {
       title: "Market and competitors.",
       tiers: [
-        ["TAM", "≈ $58M", "11.7M tourists", "All foreign visitors in 2025"],
-        ["SAM", "≈ $11M", "2.2M tourists", "Long-haul: China, Turkey, India, Korea, Europe"],
-        ["SOM", "≈ $220K", "44K tourists", "2% of SAM per year"],
+        ["TAM", "≈ $64M", "12.8M tourists", "All foreign visitors, Jan–Nov 2026"],
+        ["SAM", "≈ $17M", "3.5M tourists", "Beyond Kyrgyzstan, Kazakhstan, Tajikistan: Russia, China, Türkiye, Europe"],
+        ["SOM", "≈ $350K", "70K tourists", "2% of SAM per year"],
       ],
-      note: "Tourists × $4.99 (7-day pass). Source: Statistics Agency, 2025. SOM share is an assumption.",
+      note: "Tourists × $4.99 (7-day pass). Source: National Statistics Committee, Jan–Nov 2026. SOM share is an assumption.",
       cols: ["Recognises the item", "Real bazaar price", "Unbiased", "Instant"],
       rows: [
         ["Google Lens, ChatGPT", "y", "n", "y", "y"],
