@@ -272,19 +272,15 @@
 .pz-compare tr[data-us] svg { color: #fff !important; }
 
 /* ---------- 10. Plans ---------- */
-.pz-phases { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: calc(18 * var(--u)); }
-.pz-phases article { padding: calc(26 * var(--u)) calc(28 * var(--u)) calc(30 * var(--u)); border: 1px solid var(--line); border-radius: calc(24 * var(--u)); background: var(--card); }
-.pz-phases p { font-size: calc(30 * var(--u)); font-weight: 600; letter-spacing: -0.03em; color: var(--brand); }
-.pz-phases ul { margin-top: calc(14 * var(--u)); display: grid; gap: calc(9 * var(--u)); font-size: calc(19 * var(--u)); line-height: 1.3; color: var(--fg-2); }
-.pz-phases li { display: grid; grid-template-columns: calc(22 * var(--u)) 1fr; }
+.pz-phases { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: calc(20 * var(--u)); }
+.pz-phases article { padding: calc(36 * var(--u)) calc(34 * var(--u)) calc(44 * var(--u)); border: 1px solid var(--line); border-radius: calc(24 * var(--u)); background: var(--card); }
+.pz-phases p { font-size: calc(40 * var(--u)); font-weight: 600; letter-spacing: -0.03em; color: var(--brand); }
+.pz-phases ul { margin-top: calc(22 * var(--u)); display: grid; gap: calc(14 * var(--u)); font-size: calc(23 * var(--u)); line-height: 1.3; color: var(--fg-2); }
+.pz-phases li { display: grid; grid-template-columns: calc(30 * var(--u)) 1fr; }
 .pz-phases li::before { content: "→"; color: var(--muted); }
-.pz-phases article[data-now] li::before { content: "✓"; font-weight: 700; color: var(--brand); }
-.pz-ask-box { margin-top: calc(22 * var(--u)); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: calc(50 * var(--u)); padding: calc(30 * var(--u)) calc(40 * var(--u)); border-radius: calc(28 * var(--u)); background: var(--brand-ink); color: #fff; }
-.pz-ask-box p { font-size: calc(18 * var(--u)); font-weight: 600; color: rgba(255, 255, 255, 0.7); }
-.pz-ask-box strong { display: block; font-size: calc(72 * var(--u)); line-height: 1; font-weight: 600; letter-spacing: -0.05em; }
-.pz-ask-box small { display: block; margin-top: calc(8 * var(--u)); font-size: calc(16 * var(--u)); color: rgba(255, 255, 255, 0.7); }
-.pz-ask-box ul { display: grid; gap: calc(10 * var(--u)); font-size: calc(21 * var(--u)); }
-.pz-ask-box li::before { content: ""; display: inline-block; width: calc(9 * var(--u)); height: calc(9 * var(--u)); margin-right: calc(14 * var(--u)); border-radius: 50%; background: #7fa2ff; vertical-align: middle; }
+.pz-phases article[data-now] { border-color: transparent; background: var(--brand); color: #fff; box-shadow: 0 calc(30 * var(--u)) calc(50 * var(--u)) calc(-20 * var(--u)) rgba(31, 79, 209, 0.6); }
+.pz-phases article[data-now] p, .pz-phases article[data-now] ul { color: #fff; }
+.pz-phases article[data-now] li::before { content: "✓"; font-weight: 700; color: #fff; }
 
 /* ---------- 7. Team (same layout as the solution slide) ---------- */
 .pz-team .pz-solution { grid-template-columns: calc(340 * var(--u)) 1fr; gap: calc(40 * var(--u)); }
@@ -367,11 +363,11 @@
   .pz-flow span, .pz-stack span, .pz-flow li::before { font-size: calc(26 * var(--u)); }
   .pz-flow svg { width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
   .pz-scale { font-size: calc(32 * var(--u)); }
-  .pz-size, .pz-phases, .pz-ask-box { grid-template-columns: 1fr; gap: calc(24 * var(--u)); }
+  .pz-size, .pz-phases { grid-template-columns: 1fr; gap: calc(24 * var(--u)); }
   .pz-size strong { font-size: calc(80 * var(--u)); }
   .pz-note { font-size: calc(20 * var(--u)); }
-  .pz-size p, .pz-size span, .pz-phases ul, .pz-ask-box ul, .pz-compare { font-size: calc(28 * var(--u)); }
-  .pz-ask-box small, .pz-ask-box p, .pz-compare thead th { font-size: calc(22 * var(--u)); }
+  .pz-size p, .pz-size span, .pz-phases ul, .pz-compare { font-size: calc(28 * var(--u)); }
+  .pz-compare thead th { font-size: calc(22 * var(--u)); }
   .pz-compare th, .pz-compare td { padding: calc(14 * var(--u)) calc(8 * var(--u)); }
   .pz-compare tbody th { white-space: normal; }
   .pz-compare svg { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }

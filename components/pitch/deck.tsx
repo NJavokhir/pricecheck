@@ -365,7 +365,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 10. Status, plans and ask */}
+      {/* 10. Status and plans */}
       <section className="pz-slide pz-road">
         <div className="pz-stage pz-solution">
           <h2 className="pz-h2">{t.road.title}</h2>
@@ -381,18 +381,6 @@ export function Deck({ photos, videos, qr, site }: Props) {
                   </ul>
                 </article>
               ))}
-            </div>
-            <div className="pz-ask-box">
-              <div>
-                <p>{t.road.askLabel}</p>
-                <strong>$10 000</strong>
-                <small>{t.road.askNote}</small>
-              </div>
-              <ul>
-                {t.road.uses.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
