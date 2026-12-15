@@ -189,7 +189,7 @@ export const COPY = {
         {
           name: "Javokhir Nematov",
           photo: "javokhir",
-          role: "Product Development · 5+ years",
+          role: "Product Development · 5+ yrs",
           facts: [
             ["Alltrip, Safartime", "Project Manager"],
             ["Globe and Citizen", "Canada"],
