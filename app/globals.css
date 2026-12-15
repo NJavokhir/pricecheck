@@ -1,26 +1,265 @@
 @import "tailwindcss";
 
+/* ---------- Design tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --bg: #f6f4ef;
+  --bg-elev: #fbfaf7;
+  --card: #ffffff;
+  --fg: #0e1525;
+  --fg-2: #344054;
+  --muted: #667085;
+  --line: #e6e2d8;
+  --line-strong: #d6d0c2;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --brand: #1f4fd1;          /* Rishtan cobalt */
+  --brand-hover: #1a43b3;
+  --brand-ink: #0b1f5c;
+  --brand-soft: #eaf0ff;
+  --brand-ring: rgba(31, 79, 209, 0.18);
+
+  --accent: #0e8f86;         /* turquoise glaze */
+  --accent-soft: #e3f5f3;
+
+  --good: #12805c;
+  --good-soft: #e6f4ee;
+  --warn: #b25e09;
+  --warn-soft: #fdf1e1;
+  --bad: #c0362c;
+  --bad-soft: #fcebea;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -6px rgba(16, 24, 40, 0.10);
+  --shadow-lg: 0 2px 4px rgba(16, 24, 40, 0.04), 0 24px 48px -12px rgba(16, 24, 40, 0.18);
+  --radius: 16px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #0b0f17;
+    --bg-elev: #0f1420;
+    --card: #121826;
+    --fg: #eef1f7;
+    --fg-2: #c7cdd9;
+    --muted: #8b93a7;
+    --line: #232b3b;
+    --line-strong: #2f3a4f;
+    --brand: #5b84ff;
+    --brand-hover: #7396ff;
+    --brand-ink: #dbe5ff;
+    --brand-soft: #18234a;
+    --brand-ring: rgba(91, 132, 255, 0.25);
+    --accent: #2cc2b6;
+    --accent-soft: #0f2d2b;
+    --good: #3fcf8e;
+    --good-soft: #0f2a1f;
+    --warn: #f0a447;
+    --warn-soft: #2e2110;
+    --bad: #f07167;
+    --bad-soft: #301615;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
   }
 }
 
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@layer components {
+/* ---------- Surfaces ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card-elev {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow-lg);
+}
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Form controls ---------- */
+.input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+/* iOS gives date inputs an intrinsic width that overflows narrow columns */
+.input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 3rem;
+}
+.input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+.input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-ring);
+}
+
+.label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fg-2);
+  margin-bottom: 0.375rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  padding: 0.75rem 1.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: transform 0.06s, background 0.15s, border-color 0.15s, box-shadow 0.15s, opacity 0.15s;
+  outline: none;
+}
+.btn:focus-visible {
+  box-shadow: 0 0 0 4px var(--brand-ring);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.btn-primary:hover {
+  background: var(--brand-hover);
+}
+.btn-accent {
+  background: var(--fg);
+  color: var(--bg);
+}
+.btn-accent:hover {
+  opacity: 0.9;
+}
+.btn-ghost {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+}
+.btn-ghost:hover {
+  border-color: var(--muted);
+}
+.btn-lg {
+  padding: 1rem 1.25rem;
+  font-size: 1.05rem;
+  border-radius: 14px;
+}
+
+/* ---------- Pills ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Icons never shrink inside buttons and pills */
+.btn > svg,
+.pill > svg {
+  flex-shrink: 0;
+}
+}
+
+/* ---------- Decorative ---------- */
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 15% 0%, color-mix(in srgb, var(--brand) 14%, transparent) 0%, transparent 70%),
+    radial-gradient(40% 40% at 100% 10%, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 70%);
+}
+.girih {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z' fill='none' stroke='%231f4fd1' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* Scanning animation over the photo */
+@keyframes scan {
+  0% { transform: translateY(-10%); }
+  100% { transform: translateY(1000%); }
+}
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--brand) 45%, transparent), transparent);
+  animation: scan 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+}
+.scan-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, #fff 18%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, #fff 18%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  animation: fade-up 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line, .fade-up { animation: none; }
 }
