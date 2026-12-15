@@ -75,7 +75,7 @@ export const COPY = {
         {
           name: "Javokhir Nematov",
           photo: "javokhir",
-          role: "Software Engineer · 5+ yil",
+          role: "Product Development · 5+ yil",
           facts: [
             ["Alltrip, Safartime", "Project Manager"],
             ["Globe and Citizen", "Kanada"],
@@ -189,7 +189,7 @@ export const COPY = {
         {
           name: "Javokhir Nematov",
           photo: "javokhir",
-          role: "Software Engineer · 5+ years",
+          role: "Product Development · 5+ years",
           facts: [
             ["Alltrip, Safartime", "Project Manager"],
             ["Globe and Citizen", "Canada"],
