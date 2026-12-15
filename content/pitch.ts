@@ -96,7 +96,7 @@ export const COPY = {
           photo: "husan",
           role: "Sales",
           facts: [
-            ["Deepen.uz", "Marketing"],
+            ["Deepen.uz", "Sales Agent"],
             ["TATU", "Davlat granti"],
           ],
         },
@@ -210,7 +210,7 @@ export const COPY = {
           photo: "husan",
           role: "Sales",
           facts: [
-            ["Deepen.uz", "Marketing"],
+            ["Deepen.uz", "Sales Agent"],
             ["TUIT", "State grant"],
           ],
         },
