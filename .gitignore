@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*
+
+# raw field research (large video, interviewees not consented for public release)
+/market-research-and-data-collection

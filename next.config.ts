@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
+// Fully dynamic app (cookies, DB, AI on every request), so Cache Components are off.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

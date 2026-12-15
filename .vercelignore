@@ -1,0 +1,7 @@
+.env*
+dataset
+dataset-*
+!dataset-template
+.next
+node_modules
+market-research-and-data-collection
