@@ -50,7 +50,7 @@ flowchart LR
 
 ## Masshtablash
 
-- **Yangi shahar yoki mamlakat:** kod o'zgarmaydi. Datasetga `city`/`market` bilan yangi narxlar qo'shiladi (`npm run import`), qidiruv shu ma'lumotdan ishlaydi.
+- **Yangi shahar yoki mamlakat** (12 oylik reja: Markaziy Osiyo va Kavkaz davlatlari): kod o'zgarmaydi. Datasetga `city`/`market` bilan yangi narxlar qo'shiladi (`npm run import`), qidiruv shu ma'lumotdan ishlaydi.
 - **Yangi toifalar:** `lib/categories.ts` va tarjimalarga bir necha qator. Embedding qidiruvi toifadan qat'i nazar ishlaydi.
 - **Dataset o'sishi:** HNSW indeks yuz minglab mahsulotda ham millisekundlarda javob beradi. Narxlar alohida jadvalda, shuning uchun bitta mahsulotga cheksiz kuzatuv qo'shiladi.
 - **Trafik:** API serverless, holat bazada. Takroriy rasmlar keshdan beriladi, shuning uchun AI xarajati foydalanuvchilar soniga to'g'ridan-to'g'ri proporsional emas.

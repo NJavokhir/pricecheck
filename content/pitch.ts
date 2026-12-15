@@ -108,8 +108,8 @@ export const COPY = {
       title: "Holat va rejalar.",
       phases: [
         ["Hozir", "MVP ishlaydi, saytda ochiq", "Onlayn to'lov ishlaydi", "30 turistdan 12 tasi to'lashga tayyor", "Dataset yig'ish boshlandi"],
-        ["3 oy", "Toshkent, Samarqand, Buxoro bozorlari", "1 000+ mahsulot narxi bilan", "Mehmonxona va gidlar orqali sotuv"],
-        ["12 oy", "Xiva va boshqa shaharlar", "Yangi toifalar", "Halol sotuvchilar uchun belgi"],
+        ["3 oy", "Toshkent, Samarqand, Buxoro, Xiva bozorlari", "1 000+ mahsulot narxi bilan", "Mehmonxona va gidlar orqali sotuv"],
+        ["12 oy", "Markaziy Osiyo: Qozog'iston, Qirg'iziston, Tojikiston", "Kavkaz: Gruziya, Armaniston, Ozarbayjon", "Har bir davlat bozorlaridan o'z dataseti"],
       ],
     },
     close: { title: "Hozir sinab ko'ring.", sub: "10 ta tekshiruv bepul. Ro'yxatdan o'tish shart emas." },
@@ -206,8 +206,8 @@ export const COPY = {
       title: "Status and plans.",
       phases: [
         ["Now", "MVP is live", "Online payments work", "12 of 30 tourists ready to pay", "Dataset collection started"],
-        ["3 months", "Tashkent, Samarkand, Bukhara bazaars", "1,000+ priced items", "Sales via hotels and guides"],
-        ["12 months", "Khiva and more cities", "New categories", "Badge for honest sellers"],
+        ["3 months", "Tashkent, Samarkand, Bukhara, Khiva bazaars", "1,000+ priced items", "Sales via hotels and guides"],
+        ["12 months", "Central Asia: Kazakhstan, Kyrgyzstan, Tajikistan", "Caucasus: Georgia, Armenia, Azerbaijan", "Own bazaar dataset in each country"],
       ],
     },
     close: { title: "Try it now.", sub: "10 free checks. No sign-up." },
