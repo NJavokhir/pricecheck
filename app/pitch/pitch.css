@@ -229,21 +229,6 @@
 .pz-channels b { display: block; font-size: calc(24 * var(--u)); font-weight: 600; color: var(--fg); }
 .pz-biz > .pz-phone { --w: 335; margin-top: calc(50 * var(--u)); }
 
-/* ---------- 4. How it works ---------- */
-.pz-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(18 * var(--u)); counter-reset: f; }
-.pz-flow li { position: relative; display: grid; align-content: start; gap: calc(10 * var(--u)); padding: calc(30 * var(--u)) calc(26 * var(--u)) calc(34 * var(--u)); border: 1px solid var(--line); border-radius: calc(28 * var(--u)); background: var(--card); box-shadow: 0 calc(40 * var(--u)) calc(60 * var(--u)) calc(-44 * var(--u)) rgba(11, 31, 92, 0.4); counter-increment: f; }
-.pz-flow li::before { content: "0" counter(f); font-size: calc(18 * var(--u)); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pz-flow li:not(:last-child)::after { content: ""; position: absolute; top: 50%; right: calc(-14 * var(--u)); z-index: 1; width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-top: 2px solid var(--brand); border-right: 2px solid var(--brand); transform: translateY(-50%) rotate(45deg); }
-.pz-flow li:last-child { border-color: transparent; background: var(--brand); color: #fff; box-shadow: 0 calc(30 * var(--u)) calc(50 * var(--u)) calc(-20 * var(--u)) rgba(31, 79, 209, 0.6); }
-.pz-flow li:last-child::before, .pz-flow li:last-child span { color: rgba(255, 255, 255, 0.78); }
-.pz-flow svg { width: calc(44 * var(--u)); height: calc(44 * var(--u)); margin-block: calc(14 * var(--u)) calc(10 * var(--u)); color: var(--brand); stroke-width: 1.6; }
-.pz-flow li:last-child svg { color: #fff; }
-.pz-flow b { font-size: calc(30 * var(--u)); font-weight: 600; letter-spacing: -0.03em; }
-.pz-flow span { font-size: calc(19 * var(--u)); line-height: 1.35; color: var(--muted); }
-.pz-stack { margin-top: calc(44 * var(--u)); display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)); }
-.pz-stack span { padding: calc(10 * var(--u)) calc(18 * var(--u)); border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: calc(18 * var(--u)); font-weight: 600; color: var(--fg-2); }
-.pz-scale { margin-top: calc(26 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 600; letter-spacing: -0.02em; color: var(--brand-ink); }
-
 /* ---------- 6. Market ---------- */
 .pz-market .pz-solution { grid-template-columns: calc(420 * var(--u)) 1fr; gap: calc(40 * var(--u)); }
 .pz-market .pz-h2 { font-size: calc(66 * var(--u)); }
@@ -357,12 +342,6 @@
   .pz-channels b { font-size: calc(34 * var(--u)); }
   .pz-channels svg { width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
   .pz-team .pz-solution, .pz-market .pz-solution { grid-template-columns: minmax(0, 1fr); gap: calc(60 * var(--u)); }
-  .pz-flow { grid-template-columns: 1fr 1fr; gap: calc(24 * var(--u)); }
-  .pz-flow li:not(:last-child)::after { display: none; }
-  .pz-flow b { font-size: calc(38 * var(--u)); }
-  .pz-flow span, .pz-stack span, .pz-flow li::before { font-size: calc(26 * var(--u)); }
-  .pz-flow svg { width: calc(56 * var(--u)); height: calc(56 * var(--u)); }
-  .pz-scale { font-size: calc(32 * var(--u)); }
   .pz-size, .pz-phases { grid-template-columns: 1fr; gap: calc(24 * var(--u)); }
   .pz-size strong { font-size: calc(80 * var(--u)); }
   .pz-note { font-size: calc(20 * var(--u)); }

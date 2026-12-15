@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Camera, Check, CreditCard, Database, GitCompareArrows, Mail, Minus, Phone as PhoneIcon, QrCode, ScanSearch, Send, Tag, X } from "lucide-react";
+import { Camera, Check, CreditCard, Mail, Minus, Phone as PhoneIcon, QrCode, Send, X } from "lucide-react";
 import { LogoMark } from "@/components/header";
 import { CONTACT } from "@/lib/contact";
 import { PLANS } from "@/lib/plans";
@@ -10,13 +10,13 @@ import { COPY, RESEARCH, TOURISTS_2025, type PitchLang } from "@/content/pitch";
 /* eslint-disable @next/next/no-img-element */
 
 type Props = { photos: string[]; videos: string[]; qr: string; site: string };
-const COUNT = 11;
-const DARK = new Set([1, 7]);
+const COUNT = 10;
 const isVideo = (src: string) => /\.(mp4|webm|mov|m4v)$/i.test(src);
 
 export function Deck({ photos, videos, qr, site }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
+  const [dark, setDark] = useState(false);
   const [lang, setLang] = useState<PitchLang>("uz");
   const t = COPY[lang];
   const hasNumbers = [RESEARCH.want, RESEARCH.wouldPay, RESEARCH.bought].some((n) => n !== null);
@@ -40,6 +40,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
           slide.dataset.seen = "1";
           pos.current = slides.indexOf(slide);
           setCur(pos.current);
+          setDark(slide.dataset.dark !== undefined);
         }
       },
       { root: el, rootMargin: "-49% 0px -49% 0px" },
@@ -79,7 +80,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
   }, [cur]);
 
   return (
-    <div ref={root} className="pz" data-dark={DARK.has(cur) || undefined} lang={lang}>
+    <div ref={root} className="pz" data-dark={dark || undefined} lang={lang}>
       <header className="pz-bar">
         <button onClick={() => go(0)} className="pz-brand" aria-label="PriceCheck">
           <LogoMark size={32} />
@@ -112,7 +113,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
       </section>
 
       {/* 2. Problem */}
-      <section className="pz-slide pz-problem">
+      <section className="pz-slide pz-problem" data-dark>
         <div className="pz-stage pz-split">
           <div className="pz-text">
             <h2 className="pz-h1">{t.problem.title}</h2>
@@ -155,34 +156,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 4. How it works */}
-      <section className="pz-slide pz-tech">
-        <div className="pz-stage pz-solution">
-          <h2 className="pz-h2">{t.tech.title}</h2>
-          <div>
-            <ol className="pz-flow">
-              {t.tech.steps.map(([a, b], i) => {
-                const Icon = [ScanSearch, Database, GitCompareArrows, Tag][i];
-                return (
-                  <li key={a}>
-                    <Icon aria-hidden />
-                    <b>{a}</b>
-                    <span>{b}</span>
-                  </li>
-                );
-              })}
-            </ol>
-            <div className="pz-stack">
-              {["Next.js", "Postgres + pgvector", "OpenAI Vision", "Vercel Blob", "Stripe"].map((x) => (
-                <span key={x}>{x}</span>
-              ))}
-            </div>
-            <p className="pz-scale">{t.tech.scale}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Data collection */}
+      {/* 4. Data collection */}
       <section className="pz-slide pz-data">
         <div className="pz-stage pz-split">
           <div className="pz-text">
@@ -212,7 +186,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 6. Market and competitors */}
+      {/* 5. Market and competitors */}
       <section className="pz-slide pz-market">
         <div className="pz-stage pz-solution">
           <h2 className="pz-h2">{t.market.title}</h2>
@@ -255,7 +229,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 7. Market research */}
+      {/* 6. Market research */}
       <section className="pz-slide pz-research">
         <div className={`pz-stage ${videos.length ? "pz-split" : "pz-wide"}`}>
           <div className="pz-text">
@@ -304,7 +278,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 8. Business model */}
+      {/* 7. Business model */}
       <section className="pz-slide">
         <div className="pz-stage pz-split pz-biz">
           <div className="pz-text">
@@ -340,7 +314,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 9. Team */}
+      {/* 8. Team */}
       <section className="pz-slide pz-team">
         <div className="pz-stage pz-solution">
           <h2 className="pz-h2">{t.team.title}</h2>
@@ -365,7 +339,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 10. Status and plans */}
+      {/* 9. Status and plans */}
       <section className="pz-slide pz-road">
         <div className="pz-stage pz-solution">
           <h2 className="pz-h2">{t.road.title}</h2>
@@ -386,8 +360,8 @@ export function Deck({ photos, videos, qr, site }: Props) {
         </div>
       </section>
 
-      {/* 11. Closing */}
-      <section className="pz-slide pz-close">
+      {/* 10. Closing */}
+      <section className="pz-slide pz-close" data-dark>
         <div className="pz-stage pz-split">
           <div className="pz-text">
             <h2 className="pz-h1">{t.close.title}</h2>

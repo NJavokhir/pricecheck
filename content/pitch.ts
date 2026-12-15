@@ -26,16 +26,6 @@ export const COPY = {
       src: "Manba: stat.uz, dastlabki ma'lumot",
     },
     solution: { title: "Bitta rasm yetarli.", steps: ["Rasmga oling", "AI solishtiradi", "Adolatli narxni biling"] },
-    tech: {
-      title: "Qanday ishlaydi.",
-      steps: [
-        ["Tanib oladi", "AI rasmdan material, uslub va o'lchamni aniqlaydi"],
-        ["Qidiradi", "Datasetimizdan eng o'xshash mahsulotlarni topadi"],
-        ["Solishtiradi", "Rasmlarni bir-biriga solishtirib, eng mosini tanlaydi"],
-        ["Narx beradi", "Bozordagi real narxlardan adolatli oraliq"],
-      ],
-      scale: "Yangi shahar yoki toifa = yangi ma'lumot. Kod o'zgarmaydi.",
-    },
     data: {
       title: "Narxlarni bozorning o'zidan yig'amiz.",
       steps: [
@@ -134,16 +124,6 @@ export const COPY = {
       src: "Source: stat.uz, preliminary data",
     },
     solution: { title: "One photo is enough.", steps: ["Take a photo", "AI compares", "Know the fair price"] },
-    tech: {
-      title: "How it works.",
-      steps: [
-        ["Recognises", "AI reads material, style and size from the photo"],
-        ["Searches", "Finds the most similar items in our dataset"],
-        ["Compares", "Matches the photos side by side and keeps the best"],
-        ["Prices", "A fair range from real bazaar prices"],
-      ],
-      scale: "New city or category = new data. No code changes.",
-    },
     data: {
       title: "We collect prices at the bazaar itself.",
       steps: [
