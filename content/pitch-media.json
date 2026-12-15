@@ -1,0 +1,15 @@
+{
+  "collect": [
+    "/pitch/collect/1.webp",
+    "/pitch/collect/2.webp",
+    "/pitch/collect/3.webp",
+    "/pitch/collect/4.webp",
+    "/pitch/collect/5.webp",
+    "/pitch/collect/6.webp"
+  ],
+  "videos": [
+    "/pitch/videos/1-interview.mp4",
+    "/pitch/videos/2-interview.webp",
+    "/pitch/videos/3-interview.webp"
+  ]
+}
