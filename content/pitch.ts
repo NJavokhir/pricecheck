@@ -7,7 +7,7 @@ export const RESEARCH: { interviewed: number; want: number | null; wouldPay: num
   interviewed: 30,
   want: 18,
   wouldPay: 12,
-  bought: null,
+  bought: 2,
 };
 
 /** Official: National Statistics Committee, January–November 2026 (12,788,336 foreign visitors). */
@@ -55,7 +55,7 @@ export const COPY = {
       title: "30 ta turist bilan gaplashdik.",
       want: "ishlatishni xohlaydi",
       pay: "pul to'lashga tayyor",
-      bought: "sotib oldi",
+      bought: "o'sha zahoti paket sotib oldi ($1.99)",
       ask: ["Ishlatarmidingiz?", "Pul to'larmidingiz?", "Hozir sotib olasizmi?"],
     },
     business: {
@@ -109,7 +109,7 @@ export const COPY = {
           when: "Hozir",
           tag: "Bajarildi",
           groups: [],
-          items: ["MVP ishlaydi, saytda ochiq", "Onlayn to'lov ishlaydi", "30 turistdan 12 tasi to'lashga tayyor", "Dataset yig'ish boshlandi"],
+          items: ["MVP ishlaydi, saytda ochiq", "Onlayn to'lov ishlaydi, birinchi 2 ta sotuv", "30 turistdan 12 tasi to'lashga tayyor", "Dataset yig'ish boshlandi"],
         },
         {
           when: "3 oy",
@@ -169,7 +169,7 @@ export const COPY = {
       title: "We talked to 30 tourists.",
       want: "want to use it",
       pay: "are ready to pay",
-      bought: "bought a pass",
+      bought: "bought a pass on the spot ($1.99)",
       ask: ["Would you use it?", "Would you pay for it?", "Would you buy it now?"],
     },
     business: {
@@ -223,7 +223,7 @@ export const COPY = {
           when: "Now",
           tag: "Done",
           groups: [],
-          items: ["MVP is live", "Online payments work", "12 of 30 tourists ready to pay", "Dataset collection started"],
+          items: ["MVP is live", "Online payments work, first 2 sales", "12 of 30 tourists ready to pay", "Dataset collection started"],
         },
         {
           when: "3 months",
