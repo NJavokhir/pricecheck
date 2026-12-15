@@ -1,0 +1,4 @@
+item_id,images,title,category,material,size_cm,price,currency,price_type,city,seller_name,market,date,notes
+0001,0001_a.jpg;0001_b.jpg,Rishtan ceramic plate with pomegranate motif,ceramics,clay,23,150000,UZS,asking,Samarkand,Shop 3,Registan,2026-12-10,hand-painted
+0001,,,,,,120000,UZS,negotiated,Samarkand,Shop 3,Registan,2026-12-10,
+0002,0002_a.jpg,Hand-embroidered suzani cushion cover,textile,cotton,45,35,USD,asking,Bukhara,,Toki Sarrafon,2026-12-11,
