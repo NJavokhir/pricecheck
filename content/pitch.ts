@@ -107,9 +107,27 @@ export const COPY = {
     road: {
       title: "Holat va rejalar.",
       phases: [
-        ["Hozir", "MVP ishlaydi, saytda ochiq", "Onlayn to'lov ishlaydi", "30 turistdan 12 tasi to'lashga tayyor", "Dataset yig'ish boshlandi"],
-        ["3 oy", "Toshkent, Samarqand, Buxoro, Xiva bozorlari", "1 000+ mahsulot narxi bilan", "Mehmonxona va gidlar orqali sotuv"],
-        ["12 oy", "Markaziy Osiyo: Qozog'iston, Qirg'iziston, Tojikiston", "Kavkaz: Gruziya, Armaniston, Ozarbayjon", "Har bir davlat bozorlaridan o'z dataseti"],
+        {
+          when: "Hozir",
+          tag: "Bajarildi",
+          groups: [],
+          items: ["MVP ishlaydi, saytda ochiq", "Onlayn to'lov ishlaydi", "30 turistdan 12 tasi to'lashga tayyor", "Dataset yig'ish boshlandi"],
+        },
+        {
+          when: "3 oy",
+          tag: "O'zbekiston",
+          groups: [["", ["Toshkent", "Samarqand", "Buxoro", "Xiva"]]],
+          items: ["1 000+ mahsulot narxi bilan", "Mehmonxona va gidlar orqali sotuv"],
+        },
+        {
+          when: "12 oy",
+          tag: "Mintaqa",
+          groups: [
+            ["Markaziy Osiyo", ["Qozog'iston", "Qirg'iziston", "Tojikiston"]],
+            ["Kavkaz", ["Gruziya", "Armaniston", "Ozarbayjon"]],
+          ],
+          items: ["Har bir davlat bozorlaridan o'z dataseti"],
+        },
       ],
     },
     close: { title: "Hozir sinab ko'ring.", sub: "10 ta tekshiruv bepul. Ro'yxatdan o'tish shart emas." },
@@ -205,9 +223,27 @@ export const COPY = {
     road: {
       title: "Status and plans.",
       phases: [
-        ["Now", "MVP is live", "Online payments work", "12 of 30 tourists ready to pay", "Dataset collection started"],
-        ["3 months", "Tashkent, Samarkand, Bukhara, Khiva bazaars", "1,000+ priced items", "Sales via hotels and guides"],
-        ["12 months", "Central Asia: Kazakhstan, Kyrgyzstan, Tajikistan", "Caucasus: Georgia, Armenia, Azerbaijan", "Own bazaar dataset in each country"],
+        {
+          when: "Now",
+          tag: "Done",
+          groups: [],
+          items: ["MVP is live", "Online payments work", "12 of 30 tourists ready to pay", "Dataset collection started"],
+        },
+        {
+          when: "3 months",
+          tag: "Uzbekistan",
+          groups: [["", ["Tashkent", "Samarkand", "Bukhara", "Khiva"]]],
+          items: ["1,000+ priced items", "Sales via hotels and guides"],
+        },
+        {
+          when: "12 months",
+          tag: "Region",
+          groups: [
+            ["Central Asia", ["Kazakhstan", "Kyrgyzstan", "Tajikistan"]],
+            ["Caucasus", ["Georgia", "Armenia", "Azerbaijan"]],
+          ],
+          items: ["Own bazaar dataset in each country"],
+        },
       ],
     },
     close: { title: "Try it now.", sub: "10 free checks. No sign-up." },

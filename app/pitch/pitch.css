@@ -256,16 +256,28 @@
 .pz-compare tr[data-us] td:last-child { border-radius: 0 calc(16 * var(--u)) calc(16 * var(--u)) 0; }
 .pz-compare tr[data-us] svg { color: #fff !important; }
 
-/* ---------- 10. Plans ---------- */
-.pz-phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--u)); }
-.pz-phases article { padding: calc(36 * var(--u)) calc(34 * var(--u)) calc(44 * var(--u)); border: 1px solid var(--line); border-radius: calc(24 * var(--u)); background: var(--card); }
-.pz-phases p { font-size: calc(40 * var(--u)); font-weight: 600; letter-spacing: -0.03em; color: var(--brand); }
-.pz-phases ul { margin-top: calc(22 * var(--u)); display: grid; gap: calc(14 * var(--u)); font-size: calc(23 * var(--u)); line-height: 1.3; color: var(--fg-2); }
-.pz-phases li { display: grid; grid-template-columns: calc(30 * var(--u)) 1fr; }
-.pz-phases li::before { content: "→"; color: var(--muted); }
-.pz-phases article[data-now] { border-color: transparent; background: var(--brand); color: #fff; box-shadow: 0 calc(30 * var(--u)) calc(50 * var(--u)) calc(-20 * var(--u)) rgba(31, 79, 209, 0.6); }
-.pz-phases article[data-now] p, .pz-phases article[data-now] ul { color: #fff; }
-.pz-phases article[data-now] li::before { content: "✓"; font-weight: 700; color: #fff; }
+/* ---------- Plans: roadmap ---------- */
+.pz-road .pz-h2 { font-size: calc(80 * var(--u)); }
+.pz-timeline { position: relative; margin-top: calc(70 * var(--u)); display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(40 * var(--u)); --dot: calc(26 * var(--u)); --head: calc(110 * var(--u)); --gap: calc(22 * var(--u)); }
+.pz-timeline::before, .pz-timeline::after { content: ""; position: absolute; left: 0; top: calc(var(--head) + var(--gap) + var(--dot) / 2 - 1.5px); height: 3px; }
+.pz-timeline::before { right: 0; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--brand) 45%, transparent) 0 calc(12 * var(--u)), transparent calc(12 * var(--u)) calc(22 * var(--u))); }
+.pz-timeline::after { width: 24%; background: var(--brand); border-radius: 3px; }
+.pz-timeline > li { position: relative; display: grid; align-content: start; }
+.pz-tl-head { height: var(--head); display: grid; align-content: start; }
+.pz-tl-tag { justify-self: start; padding: calc(6 * var(--u)) calc(14 * var(--u)); border-radius: 99px; background: color-mix(in srgb, var(--brand) 10%, transparent); font-size: calc(16 * var(--u)); font-weight: 600; letter-spacing: 0.02em; color: var(--brand); }
+.pz-timeline > li[data-now] .pz-tl-tag { background: var(--brand); color: #fff; }
+.pz-tl-when { margin-top: calc(12 * var(--u)); font-size: calc(52 * var(--u)); line-height: 1.05; font-weight: 600; letter-spacing: -0.04em; }
+.pz-tl-dot { position: relative; display: block; margin: var(--gap) 0 calc(30 * var(--u)); z-index: 1; width: var(--dot); height: var(--dot); border: 3px solid var(--brand); border-radius: 50%; background: var(--bg, #f5f3ee); }
+.pz-timeline > li[data-now] .pz-tl-dot { background: var(--brand); box-shadow: 0 0 0 calc(9 * var(--u)) color-mix(in srgb, var(--brand) 18%, transparent); }
+.pz-tl-group + .pz-tl-group { margin-top: calc(16 * var(--u)); }
+.pz-tl-group small { display: block; margin-bottom: calc(8 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pz-chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--u)); }
+.pz-chips span { padding: calc(8 * var(--u)) calc(16 * var(--u)); border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: calc(19 * var(--u)); font-weight: 600; color: var(--fg-2); }
+.pz-timeline > li > ul { margin-top: 0; display: grid; gap: calc(10 * var(--u)); font-size: calc(21 * var(--u)); line-height: 1.3; color: var(--fg-2); }
+.pz-tl-group + ul { margin-top: calc(20 * var(--u)) !important; }
+.pz-timeline > li > ul li { display: grid; grid-template-columns: calc(28 * var(--u)) 1fr; }
+.pz-timeline > li > ul li::before { content: "→"; color: var(--muted); }
+.pz-timeline > li[data-now] > ul li::before { content: "✓"; font-weight: 700; color: var(--brand); }
 
 /* ---------- 7. Team (same layout as the solution slide) ---------- */
 .pz-team .pz-solution { grid-template-columns: calc(340 * var(--u)) 1fr; gap: calc(40 * var(--u)); }
@@ -342,16 +354,23 @@
   .pz-channels b { font-size: calc(34 * var(--u)); }
   .pz-channels svg { width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
   .pz-team .pz-solution, .pz-market .pz-solution { grid-template-columns: minmax(0, 1fr); gap: calc(60 * var(--u)); }
-  .pz-size, .pz-phases { grid-template-columns: 1fr; gap: calc(24 * var(--u)); }
+  .pz-size { grid-template-columns: 1fr; gap: calc(24 * var(--u)); }
+  .pz-timeline { grid-template-columns: 1fr; gap: calc(60 * var(--u)); margin-top: calc(50 * var(--u)); padding-left: calc(70 * var(--u)); --dot: calc(34 * var(--u)); }
+  .pz-timeline::before { top: 0; bottom: 0; left: calc(var(--dot) / 2 - 1.5px); right: auto; width: 3px; height: auto; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--brand) 45%, transparent) 0 calc(14 * var(--u)), transparent calc(14 * var(--u)) calc(26 * var(--u))); }
+  .pz-timeline::after { top: 0; left: calc(var(--dot) / 2 - 1.5px); width: 3px; height: 26%; }
+  .pz-tl-head { height: auto; margin-bottom: calc(20 * var(--u)); }
+  .pz-tl-dot { position: absolute; top: calc(6 * var(--u)); left: calc(-70 * var(--u)); margin: 0; }
+  .pz-tl-tag, .pz-tl-group small { font-size: calc(22 * var(--u)); }
+  .pz-tl-when { font-size: calc(64 * var(--u)); }
+  .pz-chips span, .pz-timeline > li > ul { font-size: calc(28 * var(--u)); }
+  .pz-timeline > li > ul li { grid-template-columns: calc(40 * var(--u)) 1fr; }
   .pz-size strong { font-size: calc(80 * var(--u)); }
   .pz-note { font-size: calc(20 * var(--u)); }
-  .pz-size p, .pz-size span, .pz-phases ul, .pz-compare { font-size: calc(28 * var(--u)); }
+  .pz-size p, .pz-size span, .pz-compare { font-size: calc(28 * var(--u)); }
   .pz-compare thead th { font-size: calc(22 * var(--u)); }
   .pz-compare th, .pz-compare td { padding: calc(14 * var(--u)) calc(8 * var(--u)); }
   .pz-compare tbody th { white-space: normal; }
   .pz-compare svg { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
-  .pz-phases p { font-size: calc(40 * var(--u)); }
-  .pz-phases li { grid-template-columns: calc(40 * var(--u)) 1fr; }
   .pz-cards { grid-template-columns: 1fr; gap: calc(50 * var(--u)); padding: 0; }
   .pz-cards article > div { padding: calc(36 * var(--u)); }
   .pz-cards h3 { font-size: calc(48 * var(--u)); }

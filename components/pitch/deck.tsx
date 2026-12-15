@@ -341,22 +341,34 @@ export function Deck({ photos, videos, qr, site }: Props) {
 
       {/* 9. Status and plans */}
       <section className="pz-slide pz-road">
-        <div className="pz-stage pz-solution">
+        <div className="pz-stage">
           <h2 className="pz-h2">{t.road.title}</h2>
-          <div>
-            <div className="pz-phases">
-              {t.road.phases.map(([when, ...items], i) => (
-                <article key={when} data-now={i === 0 || undefined}>
-                  <p>{when}</p>
-                  <ul>
-                    {items.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
+          <ol className="pz-timeline">
+            {t.road.phases.map((p, i) => (
+              <li key={p.when} data-now={i === 0 || undefined}>
+                <div className="pz-tl-head">
+                  <span className="pz-tl-tag">{p.tag}</span>
+                  <b className="pz-tl-when">{p.when}</b>
+                </div>
+                <i className="pz-tl-dot" aria-hidden />
+                {p.groups.map(([g, chips]) => (
+                  <div key={g || "chips"} className="pz-tl-group">
+                    {g && <small>{g}</small>}
+                    <div className="pz-chips">
+                      {chips.map((c) => (
+                        <span key={c}>{c}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <ul>
+                  {p.items.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
