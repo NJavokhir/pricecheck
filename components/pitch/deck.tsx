@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Camera, Check, CreditCard, Mail, Minus, Phone as PhoneIcon, QrCode, Send, X } from "lucide-react";
+import { Camera, Check, CreditCard, Mail, Minus, Phone as PhoneIcon, Send, X } from "lucide-react";
 import { LogoMark } from "@/components/header";
 import { CONTACT } from "@/lib/contact";
 import { PLANS } from "@/lib/plans";
@@ -299,13 +299,6 @@ export function Deck({ photos, videos, qr, site }: Props) {
                 <p>
                   <b>{t.business.online[0]}</b>
                   {t.business.online[1]}
-                </p>
-              </div>
-              <div>
-                <QrCode />
-                <p>
-                  <b>{t.business.onsite[0]}</b>
-                  {t.business.onsite[1]}
                 </p>
               </div>
             </div>

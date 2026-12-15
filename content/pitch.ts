@@ -68,7 +68,6 @@ export const COPY = {
       ],
       popular: "Asosiy paket",
       online: ["Onlayn", "Karta orqali, Stripe"],
-      onsite: ["Bozorning o'zida", "Jamoamizdan, QR kod orqali"],
     },
     team: {
       title: "Uch kishilik jamoa.",
@@ -183,7 +182,6 @@ export const COPY = {
       ],
       popular: "Core pass",
       online: ["Online", "By card, via Stripe"],
-      onsite: ["At the bazaar", "From our team, by QR code"],
     },
     team: {
       title: "A team of three.",
