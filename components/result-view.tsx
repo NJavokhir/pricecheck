@@ -7,7 +7,6 @@ import {
   CircleCheck,
   Database,
   HandCoins,
-  Info,
   MapPin,
   MessageSquareQuote,
   Sparkles,
@@ -17,6 +16,7 @@ import {
   ArrowDown,
   Ban,
   Target,
+  TriangleAlert,
 } from "lucide-react";
 import { useI18n } from "./i18n-provider";
 import { formatMoney } from "@/lib/client-utils";
@@ -39,7 +39,8 @@ export type ScanResponse = {
 const CONF_STYLE: Record<PriceEstimate["confidence"], string> = {
   high: "bg-[var(--good-soft)] text-[var(--good)]",
   medium: "bg-[var(--warn-soft)] text-[var(--warn)]",
-  low: "bg-[var(--bad-soft)] text-[var(--bad)]",
+  // No market data yet: an AI estimate, shown neutrally (the note below the scale says so).
+  low: "bg-[var(--brand-soft)] text-[var(--brand)]",
 };
 
 const VERDICT_STYLE: Record<Verdict, { box: string; color: string }> = {
@@ -187,6 +188,20 @@ export function ResultView({
         {/* Right: price & guidance */}
         <div className="space-y-5 lg:col-span-7">
           <section className="card-elev p-5 sm:p-7">
+            {sellerUzs && verdict && (
+              <div className={`mb-6 flex items-center gap-3.5 rounded-2xl px-4 py-4 sm:px-5 ${VERDICT_STYLE[verdict].box}`}>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--card)]">
+                  {verdict === "great" || verdict === "fair" ? <CircleCheck className="h-6 w-6" /> : <TriangleAlert className="h-6 w-6" />}
+                </span>
+                <div className="min-w-0">
+                  <p className="text-lg font-semibold leading-tight sm:text-xl">{t[`verdict_${verdict}` as keyof Dict]}</p>
+                  <p className="num mt-1 text-sm font-medium">
+                    {t.sellerSays} {m(sellerUzs)}
+                    {sellerUzs > price.high ? ` · +${m(sellerUzs - price.mid)}` : ""}
+                  </p>
+                </div>
+              </div>
+            )}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-medium text-[var(--muted)]">{t.estimatedFair}</p>
               <span className={`pill ${CONF_STYLE[price.confidence]}`}>
@@ -214,20 +229,7 @@ export function ResultView({
               <PriceScale low={price.low} mid={price.mid} high={price.high} seller={sellerUzs} verdict={verdict} fmt={m} sellerLabel={t.sellerMarker} />
             </div>
 
-            {sellerUzs && verdict ? (
-              <div className={`mt-6 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-3 ${VERDICT_STYLE[verdict].box}`}>
-                <span className="flex items-center gap-2 font-semibold">
-                  {verdict === "great" || verdict === "fair" ? <CircleCheck className="h-5 w-5" /> : <Info className="h-5 w-5" />}
-                  {t[`verdict_${verdict}` as keyof Dict]}
-                </span>
-                <span className="num text-sm font-semibold">
-                  {t.sellerSays} {m(sellerUzs)}
-                  {sellerUzs > price.high ? ` · +${m(sellerUzs - price.mid)}` : ""}
-                </span>
-              </div>
-            ) : (
-              <SellerPriceInline t={t} onSet={setSeller} />
-            )}
+            {!(sellerUzs && verdict) && <SellerPriceInline t={t} onSet={setSeller} />}
 
             <div className="mt-6 flex items-start gap-2.5 border-t border-[var(--line)] pt-4 text-xs leading-relaxed text-[var(--muted)]">
               {price.basis === "dataset" ? <Database className="mt-0.5 h-4 w-4 shrink-0" /> : <Sparkles className="mt-0.5 h-4 w-4 shrink-0" />}
@@ -244,10 +246,10 @@ export function ResultView({
             <h2 className="flex items-center gap-2 font-semibold">
               <HandCoins className="h-5 w-5 text-[var(--brand)]" /> {t.negotiate}
             </h2>
-            <div className={`mt-4 grid gap-2 sm:grid-cols-3 sm:gap-3 ${currency === "UZS" ? "grid-cols-1" : "grid-cols-3"}`}>
-              <Ladder icon={<MessageSquareQuote className="h-4 w-4" />} label={t.openWith} value={m(neg.openWith)} color="var(--good)" row={currency === "UZS"} />
-              <Ladder icon={<Target className="h-4 w-4" />} label={t.aimFor} value={m(neg.target)} color="var(--brand)" row={currency === "UZS"} />
-              <Ladder icon={<Ban className="h-4 w-4" />} label={t.walkAway} value={m(neg.walkAway)} color="var(--bad)" row={currency === "UZS"} />
+            <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
+              <Ladder icon={<MessageSquareQuote className="h-4 w-4" />} label={t.openWith} value={m(neg.openWith)} color="var(--good)" row />
+              <Ladder icon={<Target className="h-4 w-4" />} label={t.aimFor} value={m(neg.target)} color="var(--brand)" row />
+              <Ladder icon={<Ban className="h-4 w-4" />} label={t.walkAway} value={m(neg.walkAway)} color="var(--bad)" row />
             </div>
             <ul className="mt-5 space-y-2.5 text-sm text-[var(--fg-2)]">
               {[t.tip1, t.tip2, t.tip3].map((tip, i) => (

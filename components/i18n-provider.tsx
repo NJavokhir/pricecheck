@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { DICTS, LANGS, LANG_LABELS, type Dict, type Lang } from "@/lib/i18n";
 import type { Currency } from "@/lib/categories";
 
@@ -54,7 +55,25 @@ export function useI18n() {
 export function LangSwitch() {
   const { lang, setLang } = useI18n();
   return (
-    <div className="flex h-9 items-center rounded-full border border-[var(--line-strong)] bg-[var(--card)] p-0.5 text-xs font-semibold">
+    <>
+      {/* Phones: one compact pill, like the currency picker */}
+      <label className="relative inline-flex h-9 items-center gap-1 rounded-full border border-[var(--line-strong)] bg-[var(--card)] pl-2.5 pr-2 text-xs font-semibold text-[var(--fg)] focus-within:border-[var(--brand)] sm:hidden">
+        <span aria-hidden>{LANG_LABELS[lang]}</span>
+        <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)]" />
+        <select
+          aria-label="Language"
+          value={lang}
+          onChange={(e) => setLang(e.target.value as Lang)}
+          className="absolute inset-0 h-full w-full cursor-pointer appearance-none text-base opacity-0"
+        >
+          {LANGS.map((l) => (
+            <option key={l} value={l}>
+              {LANG_NAMES[l]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="hidden h-9 items-center rounded-full border border-[var(--line-strong)] bg-[var(--card)] p-0.5 text-xs font-semibold sm:flex">
       {LANGS.map((l) => (
         <button
           key={l}
@@ -67,6 +86,9 @@ export function LangSwitch() {
           {LANG_LABELS[l]}
         </button>
       ))}
-    </div>
+      </div>
+    </>
   );
 }
+
+const LANG_NAMES: Record<Lang, string> = { en: "English", ru: "Русский", uz: "O'zbekcha" };
