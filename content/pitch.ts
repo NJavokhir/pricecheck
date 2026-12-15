@@ -1,11 +1,12 @@
 /**
  * Numbers for the /pitch deck. Only put real figures here.
- * `null` = not known yet: the slide then shows the question without a number.
+ * `null` = not known yet. If no number is known the slide shows the questions;
+ * once some are known, the unknown rows are hidden.
  */
 export const RESEARCH: { interviewed: number; want: number | null; wouldPay: number | null; bought: number | null } = {
   interviewed: 30,
-  want: null,
-  wouldPay: null,
+  want: 18,
+  wouldPay: 12,
   bought: null,
 };
 
@@ -116,7 +117,7 @@ export const COPY = {
     road: {
       title: "Holat va rejalar.",
       phases: [
-        ["Hozir", "MVP ishlaydi, saytda ochiq", "Onlayn to'lov ishlaydi", "30 turist bilan intervyu", "Dataset yig'ish boshlandi"],
+        ["Hozir", "MVP ishlaydi, saytda ochiq", "Onlayn to'lov ishlaydi", "30 turistdan 12 tasi to'lashga tayyor", "Dataset yig'ish boshlandi"],
         ["3 oy", "Toshkent, Samarqand, Buxoro bozorlari", "1 000+ mahsulot narxi bilan", "Mehmonxona va gidlar orqali sotuv"],
         ["12 oy", "Xiva va boshqa shaharlar", "Yangi toifalar", "Halol sotuvchilar uchun belgi"],
       ],
@@ -227,7 +228,7 @@ export const COPY = {
     road: {
       title: "Status and plans.",
       phases: [
-        ["Now", "MVP is live", "Online payments work", "30 tourist interviews", "Dataset collection started"],
+        ["Now", "MVP is live", "Online payments work", "12 of 30 tourists ready to pay", "Dataset collection started"],
         ["3 months", "Tashkent, Samarkand, Bukhara bazaars", "1,000+ priced items", "Sales via hotels and guides"],
         ["12 months", "Khiva and more cities", "New categories", "Badge for honest sellers"],
       ],

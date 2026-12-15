@@ -19,6 +19,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
   const [cur, setCur] = useState(0);
   const [lang, setLang] = useState<PitchLang>("uz");
   const t = COPY[lang];
+  const hasNumbers = [RESEARCH.want, RESEARCH.wouldPay, RESEARCH.bought].some((n) => n !== null);
 
   const go = useCallback((i: number) => {
     const slides = root.current?.querySelectorAll<HTMLElement>(".pz-slide");
@@ -267,7 +268,7 @@ export function Deck({ photos, videos, qr, site }: Props) {
                   [RESEARCH.bought, t.research.bought],
                 ] as const
               ).map(([n, label], i) =>
-                n === null ? (
+                n === null && hasNumbers ? null : n === null ? (
                   <p key={label} className="pz-ask">
                     {t.research.ask[i]}
                   </p>
