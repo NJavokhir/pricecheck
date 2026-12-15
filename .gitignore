@@ -45,3 +45,6 @@ next-env.d.ts
 
 # raw field research (large video, interviewees not consented for public release)
 /market-research-and-data-collection
+
+# demo video renders (uploaded to Google Drive, not to git)
+/demo-video
